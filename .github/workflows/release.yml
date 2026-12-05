@@ -100,3 +100,38 @@ jobs:
         run: |
           gh release create $env:TAG --latest --title "Leaf Calendar $env:NAME" --notes-file notes.md "LeafCalendar_$($env:VERSION)_x64.msix" LeafCalendar.cer
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  # Microsoft Store: the same tag built with the Store's package name (tools/publish-store.ps1) and submitted with the
+  # Microsoft Store CLI (https://github.com/microsoft/msstore-cli). The listing, pricing and the rest carry over from the
+  # last submission in Partner Center; only the package changes. Needs repository secrets from the Microsoft Entra app in
+  # Partner Center (Account settings › User management › Microsoft Entra applications): AZURE_AD_TENANT_ID,
+  # AZURE_AD_APPLICATION_CLIENT_ID, AZURE_AD_APPLICATION_SECRET, SELLER_ID.
+  store:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      # Store Package (unsigned; the Store signs it)
+      - name: Build the Store package
+        shell: pwsh
+        run: pwsh tools/publish-store.ps1 -OutFile LeafCalendar-store.msix
+
+      # Submit
+      - uses: microsoft/setup-msstore-cli@v1
+      - name: Submit to the Microsoft Store
+        shell: pwsh
+        env:
+          TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+          CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+          SELLER_ID: ${{ secrets.SELLER_ID }}
+        run: |
+          if (-not $env:CLIENT_SECRET) { throw 'Store secrets are not set; see the store job in .github/workflows/release.yml.' }
+          msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
+          msstore publish LeafCalendar-store.msix -id 9N0HS3527FG5
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
