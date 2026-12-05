@@ -29,6 +29,12 @@ In order to get things setup, you need to setup your own Google Cloud OAuth clie
 
 ## Install
 
+Get Leaf Calendar from the [Microsoft Store](https://apps.microsoft.com/detail/9N0HS3527FG5). The Store keeps it up to date for you.
+
+### Install from GitHub
+
+You can also install the signed `.msix` from GitHub instead. The Store and GitHub copies are separate apps with separate settings, so pick one.
+
 1. Download `LeafCalendar.cer` and the `.msix` from the [latest release](https://github.com/artistro08/leaf-calendar/releases/latest).
 2. Trust the certificate. Run this once in an elevated PowerShell:
 
