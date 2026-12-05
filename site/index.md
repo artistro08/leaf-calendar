@@ -13,7 +13,8 @@ A fast, native Windows 11 app for your Google Calendar. Heavily inspired by Noti
 {: .fs-6 .fw-300 }
 
 [Get started](getting-started/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Download](https://github.com/artistro08/leaf-calendar/releases/latest){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Download](https://github.com/artistro08/leaf-calendar/releases/latest){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N0HS3527FG5){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ![Leaf Calendar showing a week of events, the mini month and calendar list on the left, and upcoming events on the right](assets/images/home-week.png)
 

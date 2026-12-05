@@ -6,7 +6,11 @@ nav_order: 1
 
 # Install Leaf Calendar
 
-Leaf Calendar ships as a signed `.msix` package on GitHub. Windows only installs it once you trust the certificate it's signed with, so there's one extra step the first time.
+Install Leaf Calendar from the [latest release](#install-from-github) on GitHub or the [Microsoft Store](https://apps.microsoft.com/detail/9N0HS3527FG5). From the Store, click **Get**, then open Leaf Calendar from the Start menu. The Store installs updates for you, and what changed in each version is on the [releases page](https://github.com/artistro08/leaf-calendar/releases).
+
+## Install from GitHub
+
+Leaf Calendar also ships as a signed `.msix` package on GitHub. The Store and GitHub copies are separate apps with separate settings and sign-ins, so pick one. Windows only installs it once you trust the certificate it's signed with, so there's one extra step the first time.
 
 1. Download `LeafCalendar.cer` and the `.msix` file from the [latest release](https://github.com/artistro08/leaf-calendar/releases/latest).
 2. Trust the certificate. Open PowerShell **as administrator** (right-click Start › Terminal (Admin)), go to your Downloads folder, and run this once:
@@ -29,7 +33,7 @@ That's it!
 
 ## Updating
 
-Download the newer `.msix` from the [latest release](https://github.com/artistro08/leaf-calendar/releases/latest) and open it. Windows installs it as an update, so your settings, your OAuth client, and your sign-ins stay put.
+The Microsoft Store updates Leaf Calendar on its own. For the GitHub copy, download the newer `.msix` from the [latest release](https://github.com/artistro08/leaf-calendar/releases/latest) and open it. Windows installs it as an update, so your settings, your OAuth client, and your sign-ins stay put.
 
 ## Uninstalling
 
